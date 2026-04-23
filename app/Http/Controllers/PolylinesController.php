@@ -35,38 +35,60 @@ class PolylinesController extends Controller
     public function store(Request $request)
     {
         // validasi input
-    $request->validate([
-        'geometry_polyline' => 'required',
-        'name' => 'required|string|max:255',
-        'description' => 'required|string|max:255', // ← wajib diisi
-    ],
-    [
-        'geometry_polyline.required' => 'Geometry polyline harus diisi.',
-        'name.required' => 'Nama harus diisi.',
-        'name.string' => 'Nama harus berupa string.',
-        'name.max' => 'Nama tidak boleh lebih dari 255 karakter.',
+        $request->validate(
+            [
+                'geometry_polyline' => 'required',
+                'name' => 'required|string|max:255',
+                'description' => 'required|string|max:255',
+                'image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048' // ← wajib diisi
+            ],
+            [
+                // pesan validasi description
+                'geometry_polyline.required' => 'Geometry polyline harus diisi.',
+                'name.required' => 'Nama harus diisi.',
+                'name.string' => 'Nama harus berupa string.',
+                'name.max' => 'Nama tidak boleh lebih dari 255 karakter.',
+                'description.required' => 'Deskripsi harus diisi.',
+                'description.string' => 'Deskripsi harus berupa string.',
+                'description.max' => 'Deskripsi tidak boleh lebih dari 255 karakter.',
+                'image.nullable' => 'Gambar tidak boleh kosong.',
+                'image.image' => 'Gambar harus berupa gambar.',
+                'image.mimes' => 'Gambar harus berupa gambar JPEG, PNG, atau JPG.',
+                'image.max' => 'Gambar tidak boleh lebih dari 2MB.',
+            ]
+        );
 
-        // pesan validasi description
-        'description.required' => 'Deskripsi harus diisi.',
-        'description.string' => 'Deskripsi harus berupa string.',
-        'description.max' => 'Deskripsi tidak boleh lebih dari 255 karakter.',
-    ]);
 
-    $data = [
-        'geom' => $request->geometry_polyline,
-        'name' => $request->name,
-        'description' => $request->description,
-    ];
+        //membuat direktori baru
+        if (!is_dir('storage/images')) {
+            mkdir('./storage/images', 0777);
+        }
 
-    // simpan data ke database
-    if (!$this->polylines->create($data)) {
+        //mengupload gambar
+        if ($request->hasFile('image')) {
+            $image = $request->file('image');
+            $name_image = time() . "_point." . strtolower($image->getClientOriginalExtension());
+            $image->move('storage/images', $name_image);
+        } else {
+            $name_image = null;
+        }
+
+        $data = [
+            'geom' => $request->geometry_polyline,
+            'name' => $request->name,
+            'description' => $request->description,
+            'image' => $name_image,
+        ];
+
+        // simpan data ke database
+        if (!$this->polylines->create($data)) {
+            return redirect()->route('peta')
+                ->with('error', 'Gagal menyimpan data polyline.');
+        }
+
+        // kembali ke halaman peta
         return redirect()->route('peta')
-            ->with('error', 'Gagal menyimpan data polyline.');
-    }
-
-    // kembali ke halaman peta
-    return redirect()->route('peta')
-        ->with('success', 'Data polyline berhasil disimpan.');
+            ->with('success', 'Data polyline berhasil disimpan.');
     }
 
     /**
