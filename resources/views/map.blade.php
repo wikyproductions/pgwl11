@@ -263,12 +263,25 @@
         var points = L.geoJSON(null, {
             // onEachFeature
             onEachFeature: function(feature, layer) {
-                // variable popup content
+
+                //Route Delete Point
+                var routedelete = "{{ route('points.delete', ':id') }}";
+                routedelete = routedelete.replace(':id', feature.properties.id);
+
                 var popup_content = "Nama: " + feature.properties.name + "<br>" +
                     "Deskripsi: " + feature.properties.description + "<br>" +
                     "Dibuat: " + feature.properties.created_at + "<br>" +
                     "<img src='{{ asset('storage/images/') }}/" + feature.properties.image +
-                    "' alt='' class='img-thumbnail' width='400'>";
+                    "' alt='' class='img-thumbnail' width='400'>" +
+                    "<br><br>" +
+                    "<form action='" + routedelete + "' method='post'>" +
+                    "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
+                    "<input type='hidden' name='_method' value='DELETE'>" +
+                    "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
+                    "onclick=\"return confirm('Apakah anda ingin menghapus data ini?')\">" +
+                    "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
+                    "</form>";
+
 
                 layer.on({
                     click: function(e) {
@@ -287,12 +300,25 @@
                     opacity: 1
                 };
             },
+
             onEachFeature: function(feature, layer) {
+                //Route Delete Point
+                var routedelete = "{{ route('polylines.delete', ':id') }}";
+                routedelete = routedelete.replace(':id', feature.properties.id);
+
                 var popup_content = "Nama: " + feature.properties.name + "<br>" +
                     "Deskripsi: " + feature.properties.description + "<br>" +
                     "Dibuat: " + feature.properties.created_at + "<br>" +
                     "<img src='{{ asset('storage/images/') }}/" + feature.properties.image +
-                    "' alt='' class='img-thumbnail' width='400'>";
+                    "' alt='' class='img-thumbnail' width='400'>" +
+                    "<br><br>" +
+                    "<form action='" + routedelete + "' method='post'>" +
+                    "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
+                    "<input type='hidden' name='_method' value='DELETE'>" +
+                    "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
+                    "onclick=\"return confirm('Apakah anda ingin menghapus data ini?')\">" +
+                    "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
+                    "</form>";
 
                 layer.on({
                     click: function(e) {
@@ -314,11 +340,23 @@
                 };
             },
             onEachFeature: function(feature, layer) {
+                //Route Delete Point
+                var routedelete = "{{ route('polygon.delete', ':id') }}";
+                routedelete = routedelete.replace(':id', feature.properties.id);
+
                 var popup_content = "Nama: " + feature.properties.name + "<br>" +
                     "Deskripsi: " + feature.properties.description + "<br>" +
                     "Dibuat: " + feature.properties.created_at + "<br>" +
                     "<img src='{{ asset('storage/images/') }}/" + feature.properties.image +
-                    "' alt='' class='img-thumbnail' width='400'>";
+                    "' alt='' class='img-thumbnail' width='400'>" +
+                    "<br><br>" +
+                    "<form action='" + routedelete + "' method='post'>" +
+                    "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
+                    "<input type='hidden' name='_method' value='DELETE'>" +
+                    "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
+                    "onclick=\"return confirm('Apakah anda ingin menghapus data ini?')\">" +
+                    "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
+                    "</form>";
 
                 layer.on({
                     click: function(e) {

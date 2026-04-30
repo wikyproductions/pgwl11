@@ -15,12 +15,15 @@ Route::get('/tabel', [PageController::class, 'tabel'])->name('tabel');
 
 //Points
 Route::post('/store-points', [\App\Http\Controllers\PointsController::class, 'store'])->name('points.store');
+Route::delete('/delete-point/{id}', [\App\Http\Controllers\PointsController::class, 'destroy'])->name('points.delete');
 
 //Polylines
 Route::post('/store-polylines', [\App\Http\Controllers\PolylinesController::class, 'store'])->name('polylines.store');
+Route::delete('/delete-polylines/{id}', [\App\Http\Controllers\PolylinesController::class, 'destroy'])->name('polylines.delete');
 
 //Polygon
 Route::post('/store-polygon', [\App\Http\Controllers\PolygonController::class, 'store'])->name('polygon.store');
+Route::delete('/delete-polygon/{id}', [\App\Http\Controllers\PolygonController::class, 'destroy'])->name('polygon.delete');
 
 
 Route::view('dashboard', 'dashboard')

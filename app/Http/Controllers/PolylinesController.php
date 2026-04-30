@@ -120,6 +120,24 @@ class PolylinesController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        //mencari nama file gambar
+        $image = $this->polylines->find($id)->image;
+
+        //menghapus file gambar jika ada
+        if ($image != null) {
+            if (file_exists('./storage/images/' . $image)) {
+                unlink('./storage/images/' . $image);
+            }
+        }
+
+        //menghapus data dari database
+        if (!$this->polylines->destroy($id)) {
+            return redirect()->route('peta')
+                ->with('error', 'Gagal menghapus data polylines.');
+        }
+
+        //kembali ke halaman peta
+        return redirect()->route('peta')
+            ->with('success', 'Data polylines berhasil dihapus.');
     }
 }
