@@ -16,6 +16,7 @@ Route::get('/tabel', [PageController::class, 'tabel'])->name('tabel');
 //Points
 Route::post('/store-points', [\App\Http\Controllers\PointsController::class, 'store'])->name('points.store');
 Route::delete('/delete-point/{id}', [\App\Http\Controllers\PointsController::class, 'destroy'])->name('points.delete');
+Route::get('/edit-point/{id}', [\App\Http\Controllers\PointsController::class, 'edit'])->name('points.edit');
 
 //Polylines
 Route::post('/store-polylines', [\App\Http\Controllers\PolylinesController::class, 'store'])->name('polylines.store');

@@ -12,6 +12,9 @@ Route::get('/user', function (Request $request) {
 Route::get('/points', [ApiController::class, 'geojson_points'])
 ->name('geojson.points');
 
+Route::get('/point/{id}', [ApiController::class, 'geojson_point'])
+->name('geojson.point');
+
 Route::get('/polylines', [ApiController::class, 'geojson_polylines'])
 ->name('geojson.polylines');
 

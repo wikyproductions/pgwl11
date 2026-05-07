@@ -268,22 +268,30 @@
                 var routedelete = "{{ route('points.delete', ':id') }}";
                 routedelete = routedelete.replace(':id', feature.properties.id);
 
+                //Route Edit Point
+                var routeedit = "{{ route('points.edit', ':id') }}";
+                routeedit = routeedit.replace(':id', feature.properties.id);
+
                 var popup_content = "Nama: " + feature.properties.name + "<br>" +
                     "Deskripsi: " + feature.properties.description + "<br>" +
                     "Dibuat: " + feature.properties.created_at + "<br>" +
                     "<img src='{{ asset('storage/images/') }}/" + feature.properties.image +
                     "' alt='' class='img-thumbnail' width='400'>" +
                     "<br><br>" +
-                    "<form action='" + routedelete + "' method='post'>" +
-                    "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
-                    "<input type='hidden' name='_method' value='DELETE'>" +
-                    "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
-                    "onclick=\"return confirm('Apakah anda ingin menghapus data ini?')\">" +
-                    "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
-                    "</form>";
-
-
-                layer.on({
+                    "<div class= 'row'>"+
+                        "<div class= 'col-6'>" +
+                            "<form action='" + routedelete + "' method='post'>" +
+                            "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
+                            "<input type='hidden' name='_method' value='DELETE'>" +
+                            "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
+                            "onclick='return confirm('Apakah anda ingin menghapus data ini?')>" +
+                            "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
+                            "</form>" +
+                        "</div>" +
+                        "<div class= 'col-6'>" +
+                            "<a href='" +routeedit + "' class='btn btn-warning btn-sm' title='Edit Point'><i class='fa-solid fa-pen-to-square'></i>Edit Point</a>"
+                        "</div>";
+                            layer.on({
                     click: function(e) {
                         points.bindPopup(popup_content);
                     },
