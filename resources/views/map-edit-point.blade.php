@@ -36,9 +36,11 @@
                     <h5 class="modal-title">Edit Data</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-                <form action="{{ route('points.store') }}" method="post" enctype="multipart/form-data">
+                <form action="{{ route('points.update', $id) }}" method="post" enctype="multipart/form-data">
                     @csrf
+                    @method('PATCH')
                     <div class="modal-body">
+
                         <div class="mb-3">
                             <label for="name" class="form-label">Name</label>
                             <input type="text" class="form-control" id="name" name="name"
@@ -91,7 +93,7 @@
         map.addLayer(drawnItems);
 
         var drawControl = new L.Control.Draw({
-            draw : false,
+            draw: false,
             edit: {
                 featureGroup: drawnItems,
                 edit: true,
@@ -141,9 +143,20 @@
                 //Memasukkan layer ke dalam drawnItems
                 drawnItems.addLayer(layer);
 
+                var properties = feature.properties;
+                var objectGeometry = Terraformer.geojsonToWKT(feature.geometry);
+
                 layer.on({
                     click: function(e) {
+                        //mengisi form edit dengan data yang ada
+                        $('#name').val(properties.name);
+                        $('#description').val(properties.description);
+                        $('#geometry').val(objectGeometry);
+                        $('#preview-image-point').attr('src', "{{ asset('storage/images/') }}/" +
+                            properties.image);
 
+                        //menampilkan modal form edit
+                        $('#modalEdit').modal('show');
                     },
                 });
             },

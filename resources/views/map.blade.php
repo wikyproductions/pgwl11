@@ -310,9 +310,13 @@
             },
 
             onEachFeature: function(feature, layer) {
-                //Route Delete Point
+                //Route Delete Polyline
                 var routedelete = "{{ route('polylines.delete', ':id') }}";
                 routedelete = routedelete.replace(':id', feature.properties.id);
+
+                 //Route Edit Polyline
+                var routeedit = "{{ route('polylines.edit', ':id') }}";
+                routeedit = routeedit.replace(':id', feature.properties.id);
 
                 var popup_content = "Nama: " + feature.properties.name + "<br>" +
                     "Deskripsi: " + feature.properties.description + "<br>" +
@@ -320,13 +324,19 @@
                     "<img src='{{ asset('storage/images/') }}/" + feature.properties.image +
                     "' alt='' class='img-thumbnail' width='400'>" +
                     "<br><br>" +
-                    "<form action='" + routedelete + "' method='post'>" +
-                    "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
-                    "<input type='hidden' name='_method' value='DELETE'>" +
-                    "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
-                    "onclick=\"return confirm('Apakah anda ingin menghapus data ini?')\">" +
-                    "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
-                    "</form>";
+                    "<div class= 'row'>"+
+                        "<div class= 'col-6'>" +
+                            "<form action='" + routedelete + "' method='post'>" +
+                            "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
+                            "<input type='hidden' name='_method' value='DELETE'>" +
+                            "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
+                            "onclick='return confirm('Apakah anda ingin menghapus data ini?')>" +
+                            "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
+                            "</form>" +
+                        "</div>" +
+                        "<div class= 'col-6'>" +
+                            "<a href='" +routeedit + "' class='btn btn-warning btn-sm' title='Edit Polyline'><i class='fa-solid fa-pen-to-square'></i>Edit Polyline</a>"
+                        "</div>";
 
                 layer.on({
                     click: function(e) {
@@ -352,19 +362,29 @@
                 var routedelete = "{{ route('polygon.delete', ':id') }}";
                 routedelete = routedelete.replace(':id', feature.properties.id);
 
+                //Route Edit Polygons
+                var routeedit = "{{ route('polygon.edit', ':id') }}";
+                routeedit = routeedit.replace(':id', feature.properties.id);
+
                 var popup_content = "Nama: " + feature.properties.name + "<br>" +
                     "Deskripsi: " + feature.properties.description + "<br>" +
                     "Dibuat: " + feature.properties.created_at + "<br>" +
                     "<img src='{{ asset('storage/images/') }}/" + feature.properties.image +
                     "' alt='' class='img-thumbnail' width='400'>" +
                     "<br><br>" +
-                    "<form action='" + routedelete + "' method='post'>" +
-                    "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
-                    "<input type='hidden' name='_method' value='DELETE'>" +
-                    "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
-                    "onclick=\"return confirm('Apakah anda ingin menghapus data ini?')\">" +
-                    "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
-                    "</form>";
+                    "<div class= 'row'>"+
+                        "<div class= 'col-6'>" +
+                            "<form action='" + routedelete + "' method='post'>" +
+                            "<input type='hidden' name='_token' value='{{ csrf_token() }}'>" +
+                            "<input type='hidden' name='_method' value='DELETE'>" +
+                            "<button type='submit' class='btn btn-sm btn-danger' title='Hapus Feature' " +
+                            "onclick='return confirm('Apakah anda ingin menghapus data ini?')>" +
+                            "<i class='fa-solid fa-trash-can'></i> Hapus</button>" +
+                            "</form>" +
+                        "</div>" +
+                        "<div class= 'col-6'>" +
+                            "<a href='" +routeedit + "' class='btn btn-warning btn-sm' title='Edit Polygon'><i class='fa-solid fa-pen-to-square'></i>Edit Polygon</a>"
+                        "</div>";
 
                 layer.on({
                     click: function(e) {
